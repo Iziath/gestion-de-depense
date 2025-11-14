@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, Dimensions } from 'react-native';
+import { View, Text, StyleSheet, useWindowDimensions } from 'react-native';
 import { PieChart } from 'react-native-chart-kit';
 import { CATEGORIES, Category } from '@/types/expense';
 
@@ -7,9 +7,11 @@ interface CategoryChartProps {
   data: Record<Category, number>;
 }
 
-const screenWidth = Dimensions.get('window').width;
-
 export const CategoryChart: React.FC<CategoryChartProps> = ({ data }) => {
+  const { width } = useWindowDimensions();
+  const chartWidth = width - 32;
+  const chartHeight = 220;
+
   const chartData = Object.entries(data)
     .filter(([_, amount]) => amount > 0)
     .map(([category, amount]) => ({
@@ -31,18 +33,20 @@ export const CategoryChart: React.FC<CategoryChartProps> = ({ data }) => {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Répartition par catégories</Text>
-      <PieChart
-        data={chartData}
-        width={screenWidth - 32}
-        height={220}
-        chartConfig={{
-          color: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
-        }}
-        accessor="amount"
-        backgroundColor="transparent"
-        paddingLeft="15"
-        absolute
-      />
+      <View style={styles.chartWrapper}>
+        <PieChart
+          data={chartData}
+          width={chartWidth}
+          height={chartHeight}
+          chartConfig={{
+            color: (opacity = 1) => `rgba(255, 255, 255, ${opacity})`,
+          }}
+          accessor="amount"
+          backgroundColor="transparent"
+          paddingLeft="15"
+          absolute
+        />
+      </View>
     </View>
   );
 };
@@ -65,6 +69,11 @@ const styles = StyleSheet.create({
     color: '#1F2937',
     marginBottom: 16,
     textAlign: 'center',
+  },
+  chartWrapper: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
   },
   emptyContainer: {
     backgroundColor: '#FFFFFF',

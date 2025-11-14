@@ -17,9 +17,12 @@ export const useExpenses = () => {
       const data = await AsyncStorage.getItem(STORAGE_KEY);
       if (data) {
         setExpenses(JSON.parse(data));
+      } else {
+        setExpenses([]);
       }
     } catch (error) {
       console.error('Erreur lors du chargement des dépenses:', error);
+      setExpenses([]);
     } finally {
       setLoading(false);
     }
@@ -100,5 +103,6 @@ export const useExpenses = () => {
     getExpensesByCategory,
     getTotalExpenses,
     getMonthlyData,
+    loadExpenses,
   };
 };

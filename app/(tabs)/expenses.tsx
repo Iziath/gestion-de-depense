@@ -9,6 +9,7 @@ import {
   Alert,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useExpenses } from '@/hooks/useExpenses';
 import { ExpenseCard } from '@/components/ExpenseCard';
 import { CATEGORIES, Category } from '@/types/expense';
@@ -47,7 +48,7 @@ export default function ExpensesHistory() {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       <StatusBar barStyle="light-content" backgroundColor="#2563EB" />
       
       <LinearGradient
@@ -129,7 +130,7 @@ export default function ExpensesHistory() {
           )}
         </ScrollView>
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -139,7 +140,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F3F4F6',
   },
   header: {
-    paddingTop: 60,
+    paddingTop: 16,
     paddingBottom: 24,
     paddingHorizontal: 24,
   },

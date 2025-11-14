@@ -9,12 +9,13 @@ import {
   Alert,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useExpenses } from '@/hooks/useExpenses';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { User, Settings, CircleHelp as HelpCircle, Trash2, Download, ChartBar as BarChart3, Calendar, Euro } from 'lucide-react-native';
 
 export default function Profile() {
-  const { expenses, getTotalExpenses } = useExpenses();
+  const { expenses, getTotalExpenses, loadExpenses } = useExpenses();
 
   const totalExpenses = getTotalExpenses();
   const expenseCount = expenses.length;
@@ -44,8 +45,8 @@ export default function Profile() {
           onPress: async () => {
             try {
               await AsyncStorage.removeItem('expenses_data');
+              await loadExpenses();
               Alert.alert('Succès', 'Toutes les données ont été supprimées');
-              // Force app reload would be needed here in a real app
             } catch (error) {
               Alert.alert('Erreur', 'Impossible de supprimer les données');
             }
@@ -72,7 +73,7 @@ export default function Profile() {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       <StatusBar barStyle="light-content" backgroundColor="#2563EB" />
       
       <LinearGradient
@@ -168,7 +169,7 @@ export default function Profile() {
           </Text>
         </View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -178,7 +179,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F3F4F6',
   },
   header: {
-    paddingTop: 60,
+    paddingTop: 16,
     paddingBottom: 32,
     paddingHorizontal: 24,
     alignItems: 'center',

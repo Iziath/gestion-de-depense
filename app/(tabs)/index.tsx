@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, StatusBar } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useExpenses } from '@/hooks/useExpenses';
 import { CategoryChart } from '@/components/CategoryChart';
 import { StatsCard } from '@/components/StatsCard';
@@ -21,7 +22,7 @@ export default function Dashboard() {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       <StatusBar barStyle="light-content" backgroundColor="#2563EB" />
       
       <LinearGradient
@@ -41,14 +42,14 @@ export default function Dashboard() {
           <StatsCard
             title="Dépenses"
             value={expenseCount.toString()}
-            icon="receipt"
+            icon="Receipt"
             color="#3B82F6"
             subtitle="ce mois"
           />
           <StatsCard
             title="Moyenne"
             value={formatCurrency(averageExpense)}
-            icon="trending-up"
+            icon="TrendingUp"
             color="#10B981"
             subtitle="par dépense"
           />
@@ -69,7 +70,7 @@ export default function Dashboard() {
           )}
         </View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -79,7 +80,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F3F4F6',
   },
   header: {
-    paddingTop: 60,
+    paddingTop: 16,
     paddingBottom: 32,
     paddingHorizontal: 24,
   },

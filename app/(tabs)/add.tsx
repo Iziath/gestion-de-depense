@@ -10,6 +10,7 @@ import {
   StatusBar,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { useExpenses } from '@/hooks/useExpenses';
 import { Category, CATEGORIES } from '@/types/expense';
@@ -57,7 +58,7 @@ export default function AddExpense() {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       <StatusBar barStyle="light-content" backgroundColor="#2563EB" />
       
       <LinearGradient
@@ -151,7 +152,7 @@ export default function AddExpense() {
           </TouchableOpacity>
         </View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -161,7 +162,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F3F4F6',
   },
   header: {
-    paddingTop: 60,
+    paddingTop: 16,
     paddingBottom: 32,
     paddingHorizontal: 24,
   },
